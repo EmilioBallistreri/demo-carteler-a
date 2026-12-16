@@ -2,13 +2,6 @@
    RGA VIALIDAD S.A.S. - ESTILOS PERSONALIZADOS
    ========================================================================== */
 
-:root {
-  --vial-yellow: #facc15;
-  --vial-yellow-hover: #eab308;
-  --asphalt-dark: #0f172a;
-  --asphalt-deep: #090d16;
-}
-
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   color: #1e293b;
@@ -21,33 +14,15 @@ h1, h2, h3, .font-heading {
   letter-spacing: -0.02em;
 }
 
-.font-sign {
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-/* Franja de advertencia vial */
-.stripe-hazard-yellow {
-  background: repeating-linear-gradient(
-    -45deg,
-    #facc15,
-    #facc15 14px,
-    #0f172a 14px,
-    #0f172a 28px
-  );
-}
-
-/* Sección Hero con contraste asegurado */
+/* Sección Hero con fondo oscuro de alto contraste */
 .hero-section-dark {
-  background-color: #0b1120 !important;
-  color: #ffffff !important;
+  background-color: #0b1120;
+  color: #ffffff;
 }
 
 /* Tarjetas de Servicio limpias con foto */
 .service-clean-card {
-  transition: all 0.25s ease-in-out;
+  transition: transform 0.25s ease-in-out, border-color 0.25s ease-in-out, box-shadow 0.25s ease-in-out;
   border: 1px solid #e2e8f0;
   background-color: #ffffff;
 }
@@ -68,7 +43,7 @@ h1, h2, h3, .font-heading {
   align-items: center;
   justify-content: center;
   height: 90px;
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .client-logo-card:hover {

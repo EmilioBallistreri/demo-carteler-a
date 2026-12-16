@@ -1,77 +1,57 @@
-# Demo Web - RGA Vialidad S.A.S. & Metalúrgica Ghea S.A.
+# Sitio Web - RGA Vialidad S.A.S.
 
-Sitio web corporativo y catálogo interactivo de cartelería vial, señalética de obra y desarrollos metalúrgicos, desarrollado a partir del catálogo técnico oficial 2024 / 2025.
+Página web institucional de **RGA Vialidad S.A.S.**, especializada en cartelería vial, señalización de obra, demarcación horizontal, cartelería de instalaciones de gas y agua, nomencladores urbanos y seguridad industrial.
 
 ---
 
-## 🚀 Cómo abrir y visualizar el sitio
+## Cómo abrir y visualizar el sitio
 
-El proyecto está diseñado para funcionar **sin dependencias complejas** ni necesidad de compilar código:
+El proyecto es 100% estático y no requiere compilación previa para abrirse:
 
 1. **Opción 1 (Directa):**
-   - Hacé doble clic en `index.html` para abrirlo en cualquier navegador web moderno (Chrome, Edge, Firefox, Safari).
+   - Abrí `index.html` directamente en cualquier navegador moderno.
 
-2. **Opción 2 (Servidor Local con Python en puerto 6005):**
+2. **Opción 2 (Servidor local en puerto 6005 con Python):**
    ```bash
    python -m http.server 6005
    ```
-   Abrí en tu navegador: `http://localhost:6005`
+   Luego ingresá a `http://localhost:6005`.
 
-3. **Opción 3 (Servidor Local con Node.js):**
+3. **Opción 3 (Servidor local con Node.js):**
    ```bash
-   npx serve .
+   npx serve -l 6005 .
    ```
 
 ---
 
-## 📋 Estructura y Contenidos Extraídos del PDF
+## Estructura del proyecto
 
-El sitio incorpora la totalidad de los datos provistos en el catálogo técnico:
-
-### 1. Datos Institucionales y de Contacto
-- **Razón Social:** RGA VIALIDAD S.A.S.
-- **Atención Comercial:** Gustavo Ramé
-- **Teléfono / WhatsApp Directo:** `0351 - 157 551 905` (+54 9 351 755-1905)
-- **Correo Electrónico:** `rgavialidadsas@gmail.com`
-- **Planta Industrial Metalúrgica:** Metalúrgica Ghea S.A.
-  - Dirección: Álvarez Condarco 2196, Córdoba, Argentina
-  - Teléfono Fijo: `0351 - 4517442`
-  - Email: `info@metalurgicagheasa.com.ar`
-  - Web: `www.metalurgicagheasa.com.ar`
-
-### 2. Servicios Destacados
-1. **Cartelería Vial Permanente:** Señales reglamentarias, preventivas e informativas para rutas y autopistas (Pare, Ceda el Paso, Lomadas, carteles de destinos y kilometrajes).
-2. **Señalización Transitoria de Obra:** Cartelería en chapa y plástico corrugado (Inicio de Obra 500m, Entrada/Salida de Camiones, Hombres Trabajando, Desvíos, Velocidad Máxima 20 km/h).
-3. **Demarcación Vial Horizontal:** Pintura reflectiva y termoplástica con microesferas de vidrio para calzadas, sendas peatonales y playones industriales.
-4. **Gasoductos y Tendidos de Alta Tensión:** Cartelería técnica normalizada para **Ecogas**, **TGS** y **Transener** (Avisos de no excavar, cañerías de gas, peligro alto voltaje y numeración de reconocimiento aéreo).
-5. **Carteles Nomencladores Urbanos:** Nomencladores dobles para esquinas de calles, avenidas y loteos/barrios privados (Manzanas y lotes), montados sobre columnas con bulonería de seguridad.
-6. **Carteles Ruteros y Gigantografías:** Estructuras reticuladas de gran formato para obras de gobierno (Gobierno de Córdoba, Vialidad Nacional) y publicidad rutera.
-7. **Seguridad Industrial y de Planta (Norma IRAM 10005):**
-   - Línea Atención (Amarillo / Negro)
-   - Línea Prohibición (Rojo / Blanco)
-   - Línea Obligación de EPP (Azul / Blanco)
-   - Línea Evacuación y Emergencia (Verde / Blanco)
-   - Línea Incendio (Matafuegos e Hidrantes)
-   - Línea Tránsito en Planta (Control de velocidad interna, autoelevadores)
-8. **Desarrollos Metalúrgicos y Ploteo Especial:** Pórticos viales, ménsulas pescantes, obras de carpintería y arquitectura metálica, y ploteo vehicular de uso intensivo.
-
-### 3. Cómo Trabajamos & Estándares de Calidad
-- **Homologación Técnica:** Diseños y medidas adaptados a normativas de seguridad vial vigentes en el territorio nacional.
-- **Garantía 3M™ Oficial:** Productos confeccionados con láminas reflectivas 3M y respaldo directo de 3M Argentina.
-- **Flexibilidad:** Medidas escalables proporcionalmente y diseños personalizados según pliego de licitación.
-- **Capacidad Metalmecánica Propia:** Respaldo industrial de Metalúrgica Ghea S.A. en Córdoba.
-
-### 4. Empresas Clientes Incorporadas (Página 17)
-Arcor, Bosal, Iveco, Klonal Laboratorios, Benito Roggio e Hijos S.A., MWM International, Panpharma, Pritty, Renault, Sachs (ZF Sachs), Sener, Volkswagen, Supercemento, BBC (Boetto & Buttigliengo), SACDE, Odebrecht, Chediack, TGS, Ecogas, Transener, Vialidad Nacional y Gobierno de Córdoba.
+- `index.html`: Página principal semántica y responsive.
+- `assets/css/tailwind.min.css`: Hoja de estilos Tailwind compilada y minificada para producción.
+- `assets/css/styles.css`: Estilos personalizados (tipografía, animaciones y tarjetas).
+- `assets/js/main.js`: Menú móvil accesible, preselección de servicios y envío de consultas por WhatsApp o correo electrónico.
+- `assets/img/`: Logotipo oficial de RGA Vialidad, favicon, fotografías reales de carteles en vía pública y logos de las 18 empresas clientes.
 
 ---
 
-## 🛠️ Tecnologías Empleadas
-- **HTML5 Semántico y Accesible.**
-- **Tailwind CSS (vía CDN):** Diseño responsive mobile-first y estética industrial pulida.
-- **Lucide Icons:** Iconografía vectorial moderna y liviana.
-- **JavaScript Vanilla:**
-  - Filtrado en tiempo real por categorías y por barra de búsqueda.
-  - Generador gráfico dinámico de señales viales e industriales.
-  - Modal interactivo con ficha técnica de cada cartel.
-  - Integración directa con la API de WhatsApp para envío de cotizaciones preformateadas.
+## Secciones y datos incluidos
+
+### 1. Servicios (con fotos reales)
+1. **Cartelería Vial Permanente:** Pare, Ceda el Paso, distancias, localidades, rutas, señales preventivas y pórticos aéreos.
+2. **Señalización Transitoria y Demarcación Vial:** Carteles de obra en chapa y plástico corrugado + demarcación horizontal con pintura reflectiva y microesferas de vidrio.
+3. **Carteles Nomencladores Urbanos:** Calles, avenidas, pasajes, barrios cerrados y loteos con columnas tubulares.
+4. **Cartelería de Instalaciones de Gas y Agua:** Señalización homologada para redes de gas (Ecogas y TGS) e instalaciones de agua.
+5. **Carteles Ruteros y Gigantografías:** Obra pública y cartelería rutera de gran formato.
+6. **Seguridad Industrial y de Planta:** Señalética bajo Norma IRAM 10005 (Atención, Prohibición, EPP, Evacuación, Incendio y Tránsito en planta).
+
+### 2. Cómo trabajamos
+Proceso en 4 etapas: relevamiento y asesoramiento, diseño y personalización, fabricación con láminas 3M y entrega logística a obra en todo el país.
+
+### 3. Empresas clientes
+Arcor, Bosal, Iveco, Klonal Laboratorios, Benito Roggio e Hijos S.A., MWM International, Panpharma, Pritty, Renault, Sachs, Sener, Volkswagen, Supercemento, BBC (Boetto y Buttigliengo), SACDE, Odebrecht, Chediack y TGS.
+
+### 4. Contacto
+- **Atención personalizada:** Gustavo Ramé
+- **WhatsApp / Teléfono:** `0351 - 157 551 905`
+- **Email:** `ventas@rgavialidad.com.ar`
+- **Dirección:** Álvarez Condarco 2196, Córdoba, Argentina

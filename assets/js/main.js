@@ -4,6 +4,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initIcons();
   initNavbar();
   initServiceQuickSelect();
   initContactForm();
@@ -13,29 +14,48 @@ document.addEventListener('DOMContentLoaded', () => {
 const WHATSAPP_PHONE = '5493517551905';
 const SALES_EMAIL = 'ventas@rgavialidad.com.ar';
 
+let mailFeedbackTimer = null;
+
+function initIcons() {
+  if (typeof window.lucide !== 'undefined' && typeof window.lucide.createIcons === 'function') {
+    window.lucide.createIcons();
+  }
+}
+
 function initNavbar() {
   const menuToggle = document.getElementById('menu-toggle');
   const mobileMenu = document.getElementById('mobile-menu');
   const navLinks = document.querySelectorAll('.nav-link');
 
-  if (menuToggle && mobileMenu) {
-    menuToggle.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
+  if (!menuToggle || !mobileMenu) return;
 
-    navLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-      });
-    });
-  }
+  const setMenuState = (isOpen) => {
+    mobileMenu.classList.toggle('hidden', !isOpen);
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+  };
+
+  menuToggle.addEventListener('click', () => {
+    const isCurrentlyOpen = !mobileMenu.classList.contains('hidden');
+    setMenuState(!isCurrentlyOpen);
+  });
+
+  navLinks.forEach((link) => {
+    link.addEventListener('click', () => setMenuState(false));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+      setMenuState(false);
+      menuToggle.focus();
+    }
+  });
 }
 
 function initServiceQuickSelect() {
   const links = document.querySelectorAll('.service-consult-link');
   const serviceSelect = document.getElementById('quote-service');
 
-  links.forEach(link => {
+  links.forEach((link) => {
     link.addEventListener('click', () => {
       const targetService = link.getAttribute('data-select-service');
       if (serviceSelect && targetService) {
@@ -47,13 +67,22 @@ function initServiceQuickSelect() {
 
 function initContactForm() {
   const form = document.getElementById('contact-inquiry-form');
+  const nameInput = document.getElementById('quote-name');
   const btnWhatsapp = document.getElementById('btn-send-whatsapp');
   const btnEmail = document.getElementById('btn-send-email');
+
+  if (nameInput) {
+    nameInput.addEventListener('input', () => {
+      nameInput.setCustomValidity('');
+    });
+  }
 
   if (form) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      sendInquiryViaWhatsApp();
+      if (validateRequiredFields()) {
+        sendInquiryViaWhatsApp();
+      }
     });
   }
 
@@ -76,11 +105,18 @@ function initContactForm() {
 
 function validateRequiredFields() {
   const nameInput = document.getElementById('quote-name');
-  if (nameInput && !nameInput.value.trim()) {
+  if (!nameInput) return true;
+
+  const trimmed = nameInput.value.trim();
+  if (!trimmed) {
+    nameInput.value = '';
+    nameInput.setCustomValidity('Por favor, ingresá tu nombre o empresa.');
     nameInput.focus();
     nameInput.reportValidity();
     return false;
   }
+
+  nameInput.setCustomValidity('');
   return true;
 }
 
@@ -104,19 +140,19 @@ function sendInquiryViaWhatsApp() {
   text += `\n_Hola, te escribo desde la web para solicitar información._`;
 
   const waUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(text)}`;
-  window.open(waUrl, '_blank');
+  window.open(waUrl, '_blank', 'noopener,noreferrer');
 }
 
 function sendInquiryViaEmail() {
   const { name, contact, service, message } = getFormValues();
 
   const subject = `Consulta Web - ${service} (${name})`;
-  let body = `Hola equipo de RGA Vialidad,\n\n`;
-  body += `Quisiera solicitar información sobre: ${service}\n\n`;
-  body += `Nombre / Empresa: ${name}\n`;
-  if (contact) body += `Teléfono / Email de contacto: ${contact}\n`;
-  if (message) body += `\nDetalles de la consulta:\n${message}\n`;
-  body += `\nSaludos.`;
+  let body = `Hola equipo de RGA Vialidad,\r\n\r\n`;
+  body += `Quisiera solicitar información sobre: ${service}\r\n\r\n`;
+  body += `Nombre / Empresa: ${name}\r\n`;
+  if (contact) body += `Teléfono / Email de contacto: ${contact}\r\n`;
+  if (message) body += `\r\nDetalles de la consulta:\r\n${message}\r\n`;
+  body += `\r\nSaludos.`;
 
   const mailtoUrl = `mailto:${SALES_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   window.location.href = mailtoUrl;
@@ -124,8 +160,10 @@ function sendInquiryViaEmail() {
   const feedback = document.getElementById('mail-feedback');
   if (feedback) {
     feedback.classList.remove('hidden');
-    setTimeout(() => {
+    if (mailFeedbackTimer) clearTimeout(mailFeedbackTimer);
+    mailFeedbackTimer = setTimeout(() => {
       feedback.classList.add('hidden');
+      mailFeedbackTimer = null;
     }, 8000);
   }
 }

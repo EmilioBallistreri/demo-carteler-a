@@ -1,0 +1,15 @@
+# Dependencias y temporales
+node_modules/
+.cache/
+*.log
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
