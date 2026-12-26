@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
   <title>RGA Vialidad S.A.S. | Cartelería Vial, Obras y Seguridad</title>
   <meta name="description" content="Fabricación de cartelería vial permanente, señalización transitoria de obra, demarcación vial, instalaciones de gas y agua, nomencladores de calles y seguridad industrial.">
 
@@ -11,12 +12,34 @@
   <link rel="apple-touch-icon" href="assets/img/favicon.png">
 
   <!-- Open Graph / WhatsApp Preview -->
+  <!-- Nota para producción: actualizar og:image con la URL absoluta https://tu-dominio.com/assets/img/logo-rga-vialidad.png -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
   <meta property="og:title" content="RGA Vialidad S.A.S. | Cartelería Vial y Señalética de Obra">
   <meta property="og:description" content="Cartelería vial permanente, señalización transitoria y demarcación vial, instalaciones de gas y agua, nomencladores urbanos y seguridad industrial en todo el país.">
   <meta property="og:image" content="assets/img/logo-rga-vialidad.png">
+  <meta property="og:image:alt" content="Logotipo oficial de RGA Vialidad S.A.S.">
   <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Datos estructurados SEO (LocalBusiness) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "RGA Vialidad S.A.S.",
+      "description": "Fabricación e instalación de cartelería vial permanente, señalización transitoria de obra, demarcación vial, instalaciones de gas y agua, nomencladores urbanos y seguridad industrial.",
+      "email": "mailto:ventas@rgavialidad.com.ar",
+      "telephone": "+54-9-351-755-1905",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Álvarez Condarco 2196",
+        "addressLocality": "Córdoba",
+        "addressRegion": "Córdoba",
+        "addressCountry": "AR"
+      },
+      "areaServed": "AR"
+    }
+  </script>
 
   <!-- Google Fonts: Inter & Montserrat -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,10 +53,12 @@
   <link rel="stylesheet" href="assets/css/styles.css">
 
   <!-- Lucide Icons (versión fija) -->
-  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" crossorigin="anonymous" defer></script>
   <script src="assets/js/main.js" defer></script>
 </head>
-<body class="bg-slate-50 text-slate-900 antialiased selection:bg-amber-400 selection:text-slate-950">
+<body id="inicio" class="bg-slate-50 text-slate-900 antialiased selection:bg-amber-400 selection:text-slate-950">
+
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
 
   <!-- ==========================================================================
        HEADER / NAVBAR
@@ -43,15 +68,16 @@
       <div class="flex items-center justify-between h-20">
         
         <!-- Logotipo Oficial RGA Vialidad -->
-        <a href="#" class="flex items-center group" aria-label="RGA Vialidad - Inicio">
+        <a href="#inicio" class="flex items-center group" aria-label="RGA Vialidad - Inicio">
           <div class="bg-white px-2.5 py-1.5 rounded-md shadow-sm flex items-center justify-center">
-            <img src="assets/img/logo-rga-vialidad.png" alt="RGA Vialidad" class="h-10 w-auto object-contain">
+            <img src="assets/img/logo-rga-vialidad.png" alt="RGA Vialidad" width="1022" height="378" decoding="async" class="h-10 w-auto object-contain">
           </div>
         </a>
 
         <!-- Menú Navegación -->
         <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-200">
           <a href="#servicios" class="hover:text-amber-400 transition-colors">Servicios</a>
+          <a href="#galeria" class="hover:text-amber-400 transition-colors">Galería</a>
           <a href="#como-trabajamos" class="hover:text-amber-400 transition-colors">Cómo Trabajamos</a>
           <a href="#clientes" class="hover:text-amber-400 transition-colors">Clientes</a>
           <a href="#contacto" class="hover:text-amber-400 transition-colors">Contacto</a>
@@ -63,13 +89,14 @@
              target="_blank"
              rel="noopener noreferrer"
              class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-lg shadow transition transform active:scale-95">
-            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp Directo
+            <i data-lucide="message-circle" aria-hidden="true" class="w-4 h-4"></i> WhatsApp Directo
           </a>
         </div>
 
         <!-- Botón Menú Móvil -->
         <button id="menu-toggle" type="button" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-menu">
-          <i data-lucide="menu" class="w-6 h-6"></i>
+          <span id="menu-icon-open"><i data-lucide="menu" aria-hidden="true" class="w-6 h-6"></i></span>
+          <span id="menu-icon-close" class="hidden"><i data-lucide="x" aria-hidden="true" class="w-6 h-6"></i></span>
         </button>
 
       </div>
@@ -78,18 +105,19 @@
     <!-- Menú Móvil Desplegable -->
     <div id="mobile-menu" class="hidden md:hidden bg-slate-950 border-b border-slate-800 px-4 pt-3 pb-5 space-y-2 text-sm">
       <a href="#servicios" class="nav-link block px-3 py-2 rounded text-slate-200 hover:bg-slate-800 hover:text-amber-400 font-medium">Servicios</a>
+      <a href="#galeria" class="nav-link block px-3 py-2 rounded text-slate-200 hover:bg-slate-800 hover:text-amber-400 font-medium">Galería de Trabajos</a>
       <a href="#como-trabajamos" class="nav-link block px-3 py-2 rounded text-slate-200 hover:bg-slate-800 hover:text-amber-400 font-medium">Cómo Trabajamos</a>
       <a href="#clientes" class="nav-link block px-3 py-2 rounded text-slate-200 hover:bg-slate-800 hover:text-amber-400 font-medium">Clientes</a>
       <a href="#contacto" class="nav-link block px-3 py-2 rounded text-slate-200 hover:bg-slate-800 hover:text-amber-400 font-medium">Contacto</a>
       <div class="pt-2">
         <a href="https://wa.me/5493517551905?text=Hola!%20Te%20contacto%20desde%20la%20web%20para%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer" class="w-full text-center py-2.5 px-4 bg-emerald-600 text-white rounded-lg font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2">
-          <i data-lucide="message-circle" class="w-4 h-4"></i> Contactar por WhatsApp
+          <i data-lucide="message-circle" aria-hidden="true" class="w-4 h-4"></i> Contactar por WhatsApp
         </a>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="contenido-principal">
     <!-- ==========================================================================
          HERO SECTION CON MÁXIMO CONTRASTE OSCURO Y FOTO REAL
          ========================================================================== -->
@@ -102,7 +130,7 @@
           <div class="lg:col-span-7 space-y-5">
             
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-amber-400 text-xs font-bold uppercase tracking-wider">
-              <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+              <span aria-hidden="true" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
               Cartelería Homologada • Envíos a todo el país
             </div>
 
@@ -119,13 +147,13 @@
             <!-- Badges de garantía -->
             <div class="flex flex-wrap gap-3 pt-2">
               <span class="inline-flex items-center gap-1.5 bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold px-3 py-2 rounded-lg">
-                <i data-lucide="shield-check" class="w-4 h-4 text-amber-400"></i> Garantía Oficial 3M Argentina
+                <i data-lucide="shield-check" aria-hidden="true" class="w-4 h-4 text-amber-400"></i> Garantía Oficial 3M Argentina
               </span>
               <span class="inline-flex items-center gap-1.5 bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold px-3 py-2 rounded-lg">
-                <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Normas Viales Nacionales e IRAM
+                <i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-emerald-400"></i> Normas Viales Nacionales e IRAM
               </span>
               <span class="inline-flex items-center gap-1.5 bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold px-3 py-2 rounded-lg">
-                <i data-lucide="truck" class="w-4 h-4 text-sky-400"></i> Entrega en Obra o Planta
+                <i data-lucide="truck" aria-hidden="true" class="w-4 h-4 text-sky-400"></i> Entrega en Obra o Planta
               </span>
             </div>
 
@@ -133,9 +161,9 @@
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-4">
               <a href="#contacto"
                  class="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm uppercase tracking-wider rounded-lg shadow-lg transition transform active:scale-95 font-heading">
-                <i data-lucide="message-circle" class="w-5 h-5"></i> Hacenos tu consulta
+                <i data-lucide="message-circle" aria-hidden="true" class="w-5 h-5"></i> Hacenos tu consulta
               </a>
-              <a href="#servicios" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm uppercase tracking-wider rounded-lg border border-slate-700 transition">
+              <a href="#galeria" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm uppercase tracking-wider rounded-lg border border-slate-700 transition">
                 Ver Trabajos Realizados
               </a>
             </div>
@@ -148,6 +176,10 @@
               <div class="relative rounded-xl overflow-hidden aspect-[4/3] bg-slate-900">
                 <img src="assets/img/foto-vial-distancias.jpeg" 
                      alt="Cartel vial reflectivo de ruta RGA Vialidad" 
+                     width="503"
+                     height="485"
+                     fetchpriority="high"
+                     decoding="async"
                      class="w-full h-full object-cover">
                 <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/90 to-transparent p-3 text-white text-xs">
                   <span class="font-bold block text-amber-400">Cartelería Vial de Alta Visibilidad</span>
@@ -157,10 +189,10 @@
               
               <div class="grid grid-cols-2 gap-2 mt-2">
                 <div class="rounded-lg overflow-hidden aspect-[16/10] bg-slate-900">
-                  <img src="assets/img/foto-nom-aristobulo-del-valle.jpeg" alt="Nomenclador de calle" class="w-full h-full object-cover">
+                  <img src="assets/img/foto-nom-aristobulo-del-valle.jpeg" alt="Nomenclador de calle" width="503" height="485" decoding="async" class="w-full h-full object-cover">
                 </div>
                 <div class="rounded-lg overflow-hidden aspect-[16/10] bg-slate-900">
-                  <img src="assets/img/foto-rutero-gobierno-cordoba.jpeg" alt="Cartel rutero de obra" class="w-full h-full object-cover">
+                  <img src="assets/img/foto-rutero-gobierno-cordoba.jpeg" alt="Cartel rutero de obra" width="1035" height="485" decoding="async" class="w-full h-full object-cover">
                 </div>
               </div>
             </div>
@@ -178,7 +210,7 @@
         
         <div class="text-center max-w-3xl mx-auto mb-14">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider mb-2">
-            <i data-lucide="wrench" class="w-3.5 h-3.5"></i> Trabajos Realizados
+            <i data-lucide="wrench" aria-hidden="true" class="w-3.5 h-3.5"></i> Soluciones Integrales
           </div>
           <h2 class="text-3xl sm:text-4xl font-black text-slate-950 font-heading">
             Nuestros Servicios
@@ -194,7 +226,7 @@
           <!-- 1. Cartelería Vial Permanente -->
           <div class="service-clean-card rounded-2xl overflow-hidden flex flex-col shadow-sm">
             <div class="h-52 bg-slate-200 overflow-hidden relative">
-              <img src="assets/img/foto-vial-control-rutas.jpeg" alt="Cartelería vial permanente de ruta" loading="lazy" decoding="async" class="w-full h-full object-cover">
+              <img src="assets/img/foto-vial-control-rutas.jpeg" alt="Cartelería vial permanente de ruta" width="680" height="485" loading="lazy" decoding="async" class="w-full h-full object-cover">
               <span class="absolute top-3 right-3 bg-slate-950/80 text-amber-400 text-[10px] font-bold uppercase px-2.5 py-1 rounded backdrop-blur-sm">
                 Láminas 3M
               </span>
@@ -203,15 +235,15 @@
               <div>
                 <h3 class="text-lg font-black text-slate-900 font-heading mb-3">Cartelería Vial Permanente</h3>
                 <ul class="space-y-1.5 text-xs text-slate-700 font-medium">
-                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Carteles de Pare y Ceda el Paso</li>
-                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Carteles de distancias, localidades y rutas</li>
-                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Señales preventivas de lomada y curvas</li>
-                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Pórticos aéreos para autopistas</li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-emerald-600 shrink-0"></i> Carteles de Pare y Ceda el Paso</li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-emerald-600 shrink-0"></i> Carteles de distancias, localidades y rutas</li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-emerald-600 shrink-0"></i> Señales preventivas de lomada y curvas</li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-emerald-600 shrink-0"></i> Pórticos aéreos para autopistas</li>
                 </ul>
               </div>
               <div class="mt-5 pt-3 border-t border-slate-100">
-                <a href="#contacto" data-select-service="Cartelería Vial Permanente" class="service-consult-link text-xs font-bold text-amber-600 hover:text-amber-700 flex items-center justify-between">
-                  <span>Hacenos tu consulta</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                <a href="#contacto" data-select-service="Cartelería Vial Permanente" class="service-consult-link text-xs font-bold flex items-center justify-between">
+                  <span>Hacenos tu consulta</span> <i data-lucide="arrow-right" aria-hidden="true" class="w-4 h-4"></i>
                 </a>
               </div>
             </div>
@@ -220,7 +252,7 @@
           <!-- 2. Señalización Transitoria y Demarcación Vial (UNIFICADA) -->
           <div class="service-clean-card rounded-2xl overflow-hidden flex flex-col shadow-sm">
             <div class="h-52 bg-slate-200 overflow-hidden relative">
-              <img src="assets/img/foto-demarcacion-ruta.jpeg" alt="Señalización transitoria de obra y demarcación vial horizontal" loading="lazy" decoding="async" class="w-full h-full object-cover">
+              <img src="assets/img/foto-demarcacion-ruta.jpeg" alt="Señalización transitoria de obra y demarcación vial horizontal" width="689" height="331" loading="lazy" decoding="async" class="w-full h-full object-cover">
               <span class="absolute top-3 right-3 bg-slate-950/80 text-amber-400 text-[10px] font-bold uppercase px-2.5 py-1 rounded backdrop-blur-sm">
                 Obra y Demarcación
               </span>
@@ -229,15 +261,15 @@
               <div>
                 <h3 class="text-lg font-black text-slate-900 font-heading mb-3">Señalización Transitoria y Demarcación Vial</h3>
                 <ul class="space-y-1.5 text-xs text-slate-700 font-medium">
-                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Carteles de obra: inicio de obra, desvíos y máxima 20 km/h</li>
-                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Entrada y salida de vehículos pesados en chapa y plástico corrugado</li>
-                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Demarcación vial horizontal con pintura reflectiva y microesferas</li>
-                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Líneas de carril, sendas peatonales, cordones y playones</li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-emerald-600 shrink-0"></i> Carteles de obra: inicio de obra, desvíos y máxima 20 km/h</li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-emerald-600 shrink-0"></i> Entrada y salida de vehículos pesados en chapa y plástico corrugado</li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-emerald-600 shrink-0"></i> Demarcación vial horizontal con pintura reflectiva y microesferas</li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-emerald-600 shrink-0"></i> Líneas de carril, sendas peatonales, cordones y playones</li>
                 </ul>
               </div>
               <div class="mt-5 pt-3 border-t border-slate-100">
-                <a href="#contacto" data-select-service="Señalización Transitoria y Demarcación Vial" class="service-consult-link text-xs font-bold text-amber-600 hover:text-amber-700 flex items-center justify-between">
-                  <span>Hacenos tu consulta</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                <a href="#contacto" data-select-service="Señalización Transitoria y Demarcación Vial" class="service-consult-link text-xs font-bold flex items-center justify-between">
+                  <span>Hacenos tu consulta</span> <i data-lucide="arrow-right" aria-hidden="true" class="w-4 h-4"></i>
                 </a>
               </div>
             </div>
@@ -246,24 +278,24 @@
           <!-- 3. Carteles Nomencladores Urbanos -->
           <div class="service-clean-card rounded-2xl overflow-hidden flex flex-col shadow-sm">
             <div class="h-52 bg-slate-200 overflow-hidden relative">
-              <img src="assets/img/foto-nom-aristobulo-del-valle.jpeg" alt="Carteles nomencladores de calles" loading="lazy" decoding="async" class="w-full h-full object-cover">
+              <img src="assets/img/foto-nom-aristobulo-del-valle.jpeg" alt="Carteles nomencladores de calles" width="503" height="485" loading="lazy" decoding="async" class="w-full h-full object-cover">
               <span class="absolute top-3 right-3 bg-slate-950/80 text-amber-400 text-[10px] font-bold uppercase px-2.5 py-1 rounded backdrop-blur-sm">
-                Municipios & Loteos
+                Municipios &amp; Loteos
               </span>
             </div>
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
                 <h3 class="text-lg font-black text-slate-900 font-heading mb-3">Carteles Nomencladores Urbanos</h3>
                 <ul class="space-y-1.5 text-xs text-slate-700 font-medium">
-                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Carteles dobles de calles, avenidas y pasajes</li>
-                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Nomencladores para barrios cerrados y loteos</li>
-                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Indicadores de manzanas y números de lotes</li>
-                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Columnas tubulares de acero con bulonería</li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-emerald-600 shrink-0"></i> Carteles dobles de calles, avenidas y pasajes</li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-emerald-600 shrink-0"></i> Nomencladores para barrios cerrados y loteos</li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-emerald-600 shrink-0"></i> Indicadores de manzanas y números de lotes</li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-emerald-600 shrink-0"></i> Columnas tubulares de acero con bulonería</li>
                 </ul>
               </div>
               <div class="mt-5 pt-3 border-t border-slate-100">
-                <a href="#contacto" data-select-service="Carteles Nomencladores Urbanos" class="service-consult-link text-xs font-bold text-amber-600 hover:text-amber-700 flex items-center justify-between">
-                  <span>Hacenos tu consulta</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                <a href="#contacto" data-select-service="Carteles Nomencladores Urbanos" class="service-consult-link text-xs font-bold flex items-center justify-between">
+                  <span>Hacenos tu consulta</span> <i data-lucide="arrow-right" aria-hidden="true" class="w-4 h-4"></i>
                 </a>
               </div>
             </div>
@@ -272,7 +304,7 @@
           <!-- 4. Cartelería de Instalaciones de Gas y Agua -->
           <div class="service-clean-card rounded-2xl overflow-hidden flex flex-col shadow-sm">
             <div class="h-52 bg-slate-200 overflow-hidden relative">
-              <img src="assets/img/foto-gas-ecogas-ruta.jpeg" alt="Cartelería de instalaciones de gas y agua" loading="lazy" decoding="async" class="w-full h-full object-cover">
+              <img src="assets/img/foto-gas-ecogas-ruta.jpeg" alt="Cartelería de instalaciones de gas y agua" width="325" height="632" loading="lazy" decoding="async" class="w-full h-full object-cover object-pos-gas">
               <span class="absolute top-3 right-3 bg-slate-950/80 text-amber-400 text-[10px] font-bold uppercase px-2.5 py-1 rounded backdrop-blur-sm">
                 Gas y Agua
               </span>
@@ -281,15 +313,15 @@
               <div>
                 <h3 class="text-lg font-black text-slate-900 font-heading mb-3">Cartelería de Instalaciones de Gas y Agua</h3>
                 <ul class="space-y-1.5 text-xs text-slate-700 font-medium">
-                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Cartelería homologada para redes de gas (Ecogas y TGS)</li>
-                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Avisos de "Cañería de Gas" y "No Excavar"</li>
-                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Señalización para instalaciones, trazas y redes de agua</li>
-                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Cartelería de advertencia y estaciones reguladoras</li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-emerald-600 shrink-0"></i> Cartelería homologada para redes de gas (Ecogas y TGS)</li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-emerald-600 shrink-0"></i> Avisos de "Cañería de Gas" y "No Excavar"</li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-emerald-600 shrink-0"></i> Señalización para instalaciones, trazas y redes de agua</li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-emerald-600 shrink-0"></i> Cartelería de advertencia y estaciones reguladoras</li>
                 </ul>
               </div>
               <div class="mt-5 pt-3 border-t border-slate-100">
-                <a href="#contacto" data-select-service="Cartelería de Instalaciones de Gas y Agua" class="service-consult-link text-xs font-bold text-amber-600 hover:text-amber-700 flex items-center justify-between">
-                  <span>Hacenos tu consulta</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                <a href="#contacto" data-select-service="Cartelería de Instalaciones de Gas y Agua" class="service-consult-link text-xs font-bold flex items-center justify-between">
+                  <span>Hacenos tu consulta</span> <i data-lucide="arrow-right" aria-hidden="true" class="w-4 h-4"></i>
                 </a>
               </div>
             </div>
@@ -298,7 +330,7 @@
           <!-- 5. Carteles Ruteros y Gigantografías -->
           <div class="service-clean-card rounded-2xl overflow-hidden flex flex-col shadow-sm">
             <div class="h-52 bg-slate-200 overflow-hidden relative">
-              <img src="assets/img/foto-rutero-gobierno-cordoba.jpeg" alt="Carteles ruteros de gran formato" loading="lazy" decoding="async" class="w-full h-full object-cover">
+              <img src="assets/img/foto-rutero-gobierno-cordoba.jpeg" alt="Carteles ruteros de gran formato" width="1035" height="485" loading="lazy" decoding="async" class="w-full h-full object-cover">
               <span class="absolute top-3 right-3 bg-slate-950/80 text-amber-400 text-[10px] font-bold uppercase px-2.5 py-1 rounded backdrop-blur-sm">
                 Gran Formato
               </span>
@@ -307,15 +339,15 @@
               <div>
                 <h3 class="text-lg font-black text-slate-900 font-heading mb-3">Carteles Ruteros y Gigantografías</h3>
                 <ul class="space-y-1.5 text-xs text-slate-700 font-medium">
-                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Carteles de obra pública (Gobierno de Córdoba / Vialidad)</li>
-                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Cartelería rutera comercial e institucional</li>
-                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Fabricación de estructuras metálicas de soporte</li>
-                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Ploteo UV de alta resistencia al sol y viento</li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-emerald-600 shrink-0"></i> Carteles de obra pública (Gobierno de Córdoba / Vialidad)</li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-emerald-600 shrink-0"></i> Cartelería rutera comercial e institucional</li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-emerald-600 shrink-0"></i> Fabricación de estructuras metálicas de soporte</li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-emerald-600 shrink-0"></i> Ploteo UV de alta resistencia al sol y viento</li>
                 </ul>
               </div>
               <div class="mt-5 pt-3 border-t border-slate-100">
-                <a href="#contacto" data-select-service="Carteles Ruteros y Gigantografías" class="service-consult-link text-xs font-bold text-amber-600 hover:text-amber-700 flex items-center justify-between">
-                  <span>Hacenos tu consulta</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                <a href="#contacto" data-select-service="Carteles Ruteros y Gigantografías" class="service-consult-link text-xs font-bold flex items-center justify-between">
+                  <span>Hacenos tu consulta</span> <i data-lucide="arrow-right" aria-hidden="true" class="w-4 h-4"></i>
                 </a>
               </div>
             </div>
@@ -324,7 +356,7 @@
           <!-- 6. Seguridad Industrial y de Planta -->
           <div class="service-clean-card rounded-2xl overflow-hidden flex flex-col shadow-sm">
             <div class="h-52 bg-slate-200 overflow-hidden relative">
-              <img src="assets/img/foto-elec-transener-alta-tension.jpeg" alt="Señalética de seguridad industrial" loading="lazy" decoding="async" class="w-full h-full object-cover">
+              <img src="assets/img/foto-elec-transener-alta-tension.jpeg" alt="Señalética de seguridad industrial" width="1035" height="337" loading="lazy" decoding="async" class="w-full h-full object-cover">
               <span class="absolute top-3 right-3 bg-slate-950/80 text-amber-400 text-[10px] font-bold uppercase px-2.5 py-1 rounded backdrop-blur-sm">
                 Norma IRAM 10005
               </span>
@@ -333,21 +365,292 @@
               <div>
                 <h3 class="text-lg font-black text-slate-900 font-heading mb-3">Seguridad Industrial y de Planta</h3>
                 <ul class="space-y-1.5 text-xs text-slate-700 font-medium">
-                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Carteles de Atención (Riesgo eléctrico, máquinas)</li>
-                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Línea de Prohibición (No fumar, no pasar)</li>
-                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Obligación de EPP (Casco, gafas, calzado, arnés)</li>
-                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Salidas de emergencia, evacuación y matafuegos</li>
-                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Tránsito y velocidades en planta fabril</li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-emerald-600 shrink-0"></i> Carteles de Atención (Riesgo eléctrico, máquinas)</li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-emerald-600 shrink-0"></i> Línea de Prohibición (No fumar, no pasar)</li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-emerald-600 shrink-0"></i> Obligación de EPP (Casco, gafas, calzado, arnés)</li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-emerald-600 shrink-0"></i> Salidas de emergencia, evacuación y matafuegos</li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-emerald-600 shrink-0"></i> Tránsito y velocidades en planta fabril</li>
                 </ul>
               </div>
               <div class="mt-5 pt-3 border-t border-slate-100">
-                <a href="#contacto" data-select-service="Seguridad Industrial y de Planta" class="service-consult-link text-xs font-bold text-amber-600 hover:text-amber-700 flex items-center justify-between">
-                  <span>Hacenos tu consulta</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                <a href="#contacto" data-select-service="Seguridad Industrial y de Planta" class="service-consult-link text-xs font-bold flex items-center justify-between">
+                  <span>Hacenos tu consulta</span> <i data-lucide="arrow-right" aria-hidden="true" class="w-4 h-4"></i>
                 </a>
               </div>
             </div>
           </div>
 
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECCIÓN: GALERÍA DE TRABAJOS REALIZADOS (CON FILTROS Y VISOR AMPLIADO)
+         Para cargar las fotos definitivas:
+         1. Guardá las imágenes en assets/img/galeria/ (ej. trabajo-01.jpg o .webp)
+         2. Reemplazá el atributo src, alt, título, descripción y ubicación en cada tarjeta.
+         ========================================================================== -->
+    <section id="galeria" class="scroll-mt-20 py-20 gallery-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-400 text-xs font-bold uppercase tracking-wider mb-2">
+            <i data-lucide="images" aria-hidden="true" class="w-3.5 h-3.5"></i> Trabajos Realizados
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-black text-white font-heading">
+            Galería de Proyectos
+          </h2>
+          <p class="text-slate-300 text-sm mt-2">
+            Resultados de fabricación e instalación en rutas, municipios, frentes de obra y plantas industriales. Hacé clic en cualquier imagen para verla en detalle.
+          </p>
+        </div>
+
+        <!-- Filtros por categoría -->
+        <div class="gallery-filters" role="group" aria-label="Filtrar trabajos por categoría">
+          <button type="button" class="gallery-filter-btn is-active" data-filter="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="gallery-filter-btn" data-filter="vial" aria-pressed="false">Vial Permanente</button>
+          <button type="button" class="gallery-filter-btn" data-filter="obra" aria-pressed="false">Obra y Demarcación</button>
+          <button type="button" class="gallery-filter-btn" data-filter="nomencladores" aria-pressed="false">Nomencladores</button>
+          <button type="button" class="gallery-filter-btn" data-filter="gas-agua" aria-pressed="false">Gas y Agua</button>
+          <button type="button" class="gallery-filter-btn" data-filter="ruteros" aria-pressed="false">Ruteros</button>
+          <button type="button" class="gallery-filter-btn" data-filter="industrial" aria-pressed="false">Seguridad Industrial</button>
+        </div>
+
+        <p id="gallery-filter-status" class="gallery-status" aria-live="polite">
+          Mostrando 6 trabajos realizados.
+        </p>
+
+        <!-- Grid de Trabajos Realizados (reemplazar src cuando lleguen las fotos definitivas) -->
+        <div class="gallery-grid">
+
+          <!-- Trabajo 01 -->
+          <figure class="gallery-card"
+                  data-category="vial"
+                  data-category-label="Vial Permanente"
+                  data-service="Cartelería Vial Permanente"
+                  data-title="Señalización Vial en Ruta Provincial"
+                  data-description="Fabricación y montaje de cartelería reglamentaria e informativa con láminas reflectivas 3M grado alta intensidad.">
+            <button type="button" class="gallery-card-trigger" aria-label="Ampliar foto: Señalización Vial en Ruta Provincial">
+              <span class="gallery-badge">Vial Permanente</span>
+              <img src="assets/img/galeria/trabajo-01.svg"
+                   alt="Espacio reservado para foto de Señalización Vial en Ruta Provincial"
+                   width="800"
+                   height="600"
+                   loading="lazy"
+                   decoding="async"
+                   class="gallery-card-img">
+              <span class="gallery-zoom-hint" aria-hidden="true">
+                <span class="gallery-zoom-pill">
+                  <i data-lucide="maximize-2" aria-hidden="true" class="w-3.5 h-3.5"></i> Ampliar
+                </span>
+              </span>
+            </button>
+            <figcaption class="gallery-card-body">
+              <div>
+                <h3 class="gallery-card-title font-heading">Señalización Vial en Ruta Provincial</h3>
+                <p class="gallery-card-desc">Fabricación y montaje de cartelería reglamentaria e informativa con láminas reflectivas 3M.</p>
+              </div>
+              <div class="gallery-card-footer">
+                <span class="gallery-card-location">
+                  <i data-lucide="map-pin" aria-hidden="true" class="w-3.5 h-3.5 text-amber-400"></i> Córdoba, Argentina
+                </span>
+                <span>Láminas 3M</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <!-- Trabajo 02 -->
+          <figure class="gallery-card"
+                  data-category="obra"
+                  data-category-label="Obra y Demarcación"
+                  data-service="Señalización Transitoria y Demarcación Vial"
+                  data-title="Frente de Obra y Demarcación Horizontal"
+                  data-description="Señalización transitoria preventiva, cartelería de desvíos y demarcación vial reflectiva con microesferas de vidrio.">
+            <button type="button" class="gallery-card-trigger" aria-label="Ampliar foto: Frente de Obra y Demarcación Horizontal">
+              <span class="gallery-badge">Obra y Demarcación</span>
+              <img src="assets/img/galeria/trabajo-02.svg"
+                   alt="Espacio reservado para foto de Frente de Obra y Demarcación Horizontal"
+                   width="800"
+                   height="600"
+                   loading="lazy"
+                   decoding="async"
+                   class="gallery-card-img">
+              <span class="gallery-zoom-hint" aria-hidden="true">
+                <span class="gallery-zoom-pill">
+                  <i data-lucide="maximize-2" aria-hidden="true" class="w-3.5 h-3.5"></i> Ampliar
+                </span>
+              </span>
+            </button>
+            <figcaption class="gallery-card-body">
+              <div>
+                <h3 class="gallery-card-title font-heading">Frente de Obra y Demarcación Horizontal</h3>
+                <p class="gallery-card-desc">Señalización transitoria de obra, desvíos y demarcación vial reflectiva de alto tránsito.</p>
+              </div>
+              <div class="gallery-card-footer">
+                <span class="gallery-card-location">
+                  <i data-lucide="map-pin" aria-hidden="true" class="w-3.5 h-3.5 text-amber-400"></i> Obras Viales
+                </span>
+                <span>Demarcación</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <!-- Trabajo 03 -->
+          <figure class="gallery-card"
+                  data-category="nomencladores"
+                  data-category-label="Nomencladores"
+                  data-service="Carteles Nomencladores Urbanos"
+                  data-title="Nomencladores Urbanos para Municipio y Loteo"
+                  data-description="Carteles dobles de calles con columnas tubulares de acero galvanizado, abrazaderas y bulonería completa.">
+            <button type="button" class="gallery-card-trigger" aria-label="Ampliar foto: Nomencladores Urbanos para Municipio y Loteo">
+              <span class="gallery-badge">Nomencladores</span>
+              <img src="assets/img/galeria/trabajo-03.svg"
+                   alt="Espacio reservado para foto de Nomencladores Urbanos para Municipio y Loteo"
+                   width="800"
+                   height="600"
+                   loading="lazy"
+                   decoding="async"
+                   class="gallery-card-img">
+              <span class="gallery-zoom-hint" aria-hidden="true">
+                <span class="gallery-zoom-pill">
+                  <i data-lucide="maximize-2" aria-hidden="true" class="w-3.5 h-3.5"></i> Ampliar
+                </span>
+              </span>
+            </button>
+            <figcaption class="gallery-card-body">
+              <div>
+                <h3 class="gallery-card-title font-heading">Nomencladores Urbanos y Loteos</h3>
+                <p class="gallery-card-desc">Carteles dobles de calles y avenidas con columnas tubulares de acero y terminación reflectiva.</p>
+              </div>
+              <div class="gallery-card-footer">
+                <span class="gallery-card-location">
+                  <i data-lucide="map-pin" aria-hidden="true" class="w-3.5 h-3.5 text-amber-400"></i> Municipios
+                </span>
+                <span>A medida</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <!-- Trabajo 04 -->
+          <figure class="gallery-card"
+                  data-category="gas-agua"
+                  data-category-label="Gas y Agua"
+                  data-service="Cartelería de Instalaciones de Gas y Agua"
+                  data-title="Señalización de Red de Gas y Agua"
+                  data-description="Cartelería homologada para trazas de gasoductos, advertencias de no excavar y estaciones reguladoras.">
+            <button type="button" class="gallery-card-trigger" aria-label="Ampliar foto: Señalización de Red de Gas y Agua">
+              <span class="gallery-badge">Gas y Agua</span>
+              <img src="assets/img/galeria/trabajo-04.svg"
+                   alt="Espacio reservado para foto de Señalización de Red de Gas y Agua"
+                   width="800"
+                   height="600"
+                   loading="lazy"
+                   decoding="async"
+                   class="gallery-card-img">
+              <span class="gallery-zoom-hint" aria-hidden="true">
+                <span class="gallery-zoom-pill">
+                  <i data-lucide="maximize-2" aria-hidden="true" class="w-3.5 h-3.5"></i> Ampliar
+                </span>
+              </span>
+            </button>
+            <figcaption class="gallery-card-body">
+              <div>
+                <h3 class="gallery-card-title font-heading">Señalización de Red de Gas y Agua</h3>
+                <p class="gallery-card-desc">Avisos homologados de cañería de gas, no excavar y señalética para redes e instalaciones de agua.</p>
+              </div>
+              <div class="gallery-card-footer">
+                <span class="gallery-card-location">
+                  <i data-lucide="map-pin" aria-hidden="true" class="w-3.5 h-3.5 text-amber-400"></i> Redes de Servicio
+                </span>
+                <span>Homologada</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <!-- Trabajo 05 -->
+          <figure class="gallery-card"
+                  data-category="ruteros"
+                  data-category-label="Ruteros"
+                  data-service="Carteles Ruteros y Gigantografías"
+                  data-title="Cartel Rutero de Obra Pública"
+                  data-description="Fabricación de estructura metálica reforzada y gráfica de gran formato con protección UV para alta intemperie.">
+            <button type="button" class="gallery-card-trigger" aria-label="Ampliar foto: Cartel Rutero de Obra Pública">
+              <span class="gallery-badge">Ruteros</span>
+              <img src="assets/img/galeria/trabajo-05.svg"
+                   alt="Espacio reservado para foto de Cartel Rutero de Obra Pública"
+                   width="800"
+                   height="600"
+                   loading="lazy"
+                   decoding="async"
+                   class="gallery-card-img">
+              <span class="gallery-zoom-hint" aria-hidden="true">
+                <span class="gallery-zoom-pill">
+                  <i data-lucide="maximize-2" aria-hidden="true" class="w-3.5 h-3.5"></i> Ampliar
+                </span>
+              </span>
+            </button>
+            <figcaption class="gallery-card-body">
+              <div>
+                <h3 class="gallery-card-title font-heading">Cartel Rutero de Obra Pública</h3>
+                <p class="gallery-card-desc">Estructura metálica de soporte y ploteo UV de gran formato resistente al sol y viento.</p>
+              </div>
+              <div class="gallery-card-footer">
+                <span class="gallery-card-location">
+                  <i data-lucide="map-pin" aria-hidden="true" class="w-3.5 h-3.5 text-amber-400"></i> Rutas y Accesos
+                </span>
+                <span>Gran Formato</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <!-- Trabajo 06 -->
+          <figure class="gallery-card"
+                  data-category="industrial"
+                  data-category-label="Seguridad Industrial"
+                  data-service="Seguridad Industrial y de Planta"
+                  data-title="Señalética Integral de Planta Industrial"
+                  data-description="Implementación completa de cartelería de seguridad bajo Norma IRAM 10005: EPP, riesgo eléctrico, evacuación y tránsito interno.">
+            <button type="button" class="gallery-card-trigger" aria-label="Ampliar foto: Señalética Integral de Planta Industrial">
+              <span class="gallery-badge">Seguridad Industrial</span>
+              <img src="assets/img/galeria/trabajo-06.svg"
+                   alt="Espacio reservado para foto de Señalética Integral de Planta Industrial"
+                   width="800"
+                   height="600"
+                   loading="lazy"
+                   decoding="async"
+                   class="gallery-card-img">
+              <span class="gallery-zoom-hint" aria-hidden="true">
+                <span class="gallery-zoom-pill">
+                  <i data-lucide="maximize-2" aria-hidden="true" class="w-3.5 h-3.5"></i> Ampliar
+                </span>
+              </span>
+            </button>
+            <figcaption class="gallery-card-body">
+              <div>
+                <h3 class="gallery-card-title font-heading">Señalética Integral de Planta Industrial</h3>
+                <p class="gallery-card-desc">Cartelería preventiva, obligatoria de EPP, prohibición y evacuación bajo Norma IRAM 10005.</p>
+              </div>
+              <div class="gallery-card-footer">
+                <span class="gallery-card-location">
+                  <i data-lucide="map-pin" aria-hidden="true" class="w-3.5 h-3.5 text-amber-400"></i> Plantas Industriales
+                </span>
+                <span>IRAM 10005</span>
+              </div>
+            </figcaption>
+          </figure>
+
+        </div>
+
+        <!-- CTA al pie de la galería -->
+        <div class="gallery-note-banner">
+          <div class="flex items-center gap-3">
+            <i data-lucide="camera" aria-hidden="true" class="w-5 h-5 text-amber-400 shrink-0"></i>
+            <span>¿Buscás un trabajo a medida para tu obra, municipio o planta? Enviános tu pliego o plano para asesorarte sin cargo.</span>
+          </div>
+          <a href="#contacto" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider rounded-lg transition shrink-0">
+            Solicitar Presupuesto <i data-lucide="arrow-right" aria-hidden="true" class="w-4 h-4"></i>
+          </a>
         </div>
 
       </div>
@@ -361,7 +664,7 @@
         
         <div class="text-center max-w-3xl mx-auto mb-16">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-bold uppercase tracking-wider mb-2">
-            <i data-lucide="cog" class="w-3.5 h-3.5 text-amber-500"></i> Metodología
+            <i data-lucide="cog" aria-hidden="true" class="w-3.5 h-3.5 text-amber-500"></i> Metodología
           </div>
           <h2 class="text-3xl sm:text-4xl font-black text-slate-950 font-heading">
             Cómo Trabajamos en RGA Vialidad
@@ -375,7 +678,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           
           <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 flex flex-col justify-between">
-            <div class="text-3xl font-black text-amber-500/30 mb-2 font-mono">01</div>
+            <div aria-hidden="true" class="text-3xl font-black text-amber-500/30 mb-2 font-mono">01</div>
             <div>
               <h3 class="text-base font-bold text-slate-900 mb-2">Relevamiento y Asesoramiento</h3>
               <p class="text-xs text-slate-600 leading-relaxed">
@@ -388,7 +691,7 @@
           </div>
 
           <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 flex flex-col justify-between">
-            <div class="text-3xl font-black text-amber-500/30 mb-2 font-mono">02</div>
+            <div aria-hidden="true" class="text-3xl font-black text-amber-500/30 mb-2 font-mono">02</div>
             <div>
               <h3 class="text-base font-bold text-slate-900 mb-2">Diseño y Personalización</h3>
               <p class="text-xs text-slate-600 leading-relaxed">
@@ -401,7 +704,7 @@
           </div>
 
           <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 flex flex-col justify-between">
-            <div class="text-3xl font-black text-amber-500/30 mb-2 font-mono">03</div>
+            <div aria-hidden="true" class="text-3xl font-black text-amber-500/30 mb-2 font-mono">03</div>
             <div>
               <h3 class="text-base font-bold text-slate-900 mb-2">Fabricación con Láminas 3M</h3>
               <p class="text-xs text-slate-600 leading-relaxed">
@@ -414,7 +717,7 @@
           </div>
 
           <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 flex flex-col justify-between">
-            <div class="text-3xl font-black text-amber-500/30 mb-2 font-mono">04</div>
+            <div aria-hidden="true" class="text-3xl font-black text-amber-500/30 mb-2 font-mono">04</div>
             <div>
               <h3 class="text-base font-bold text-slate-900 mb-2">Entrega y Logística a Obra</h3>
               <p class="text-xs text-slate-600 leading-relaxed">
@@ -439,7 +742,7 @@
         
         <div class="text-center max-w-3xl mx-auto mb-14">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-200 text-slate-800 text-xs font-bold uppercase tracking-wider mb-2">
-            <i data-lucide="building" class="w-3.5 h-3.5 text-amber-600"></i> Trayectoria Comprobada
+            <i data-lucide="building" aria-hidden="true" class="w-3.5 h-3.5 text-amber-600"></i> Trayectoria Comprobada
           </div>
           <h2 class="text-3xl sm:text-4xl font-black text-slate-950 font-heading">
             Empresas que Confían en Nosotros
@@ -453,75 +756,75 @@
         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
           
           <div class="client-logo-card">
-            <img src="assets/img/logo-arcor.jpeg" alt="Arcor" loading="lazy" decoding="async" class="client-logo-img" title="Arcor">
+            <img src="assets/img/logo-arcor.jpeg" alt="Arcor" width="178" height="177" loading="lazy" decoding="async" class="client-logo-img">
           </div>
 
           <div class="client-logo-card">
-            <img src="assets/img/logo-bosal.jpeg" alt="Bosal" loading="lazy" decoding="async" class="client-logo-img" title="Bosal">
+            <img src="assets/img/logo-bosal.jpeg" alt="Bosal" width="178" height="178" loading="lazy" decoding="async" class="client-logo-img">
           </div>
 
           <div class="client-logo-card">
-            <img src="assets/img/logo-iveco.jpeg" alt="Iveco" loading="lazy" decoding="async" class="client-logo-img" title="Iveco">
+            <img src="assets/img/logo-iveco.jpeg" alt="Iveco" width="178" height="178" loading="lazy" decoding="async" class="client-logo-img">
           </div>
 
           <div class="client-logo-card">
-            <img src="assets/img/logo-klonal.jpeg" alt="Klonal Laboratorios" loading="lazy" decoding="async" class="client-logo-img" title="Klonal Laboratorios">
+            <img src="assets/img/logo-klonal.jpeg" alt="Klonal Laboratorios" width="178" height="178" loading="lazy" decoding="async" class="client-logo-img">
           </div>
 
           <div class="client-logo-card">
-            <img src="assets/img/logo-roggio.jpeg" alt="Benito Roggio e Hijos S.A." loading="lazy" decoding="async" class="client-logo-img" title="Benito Roggio e Hijos S.A.">
+            <img src="assets/img/logo-roggio.jpeg" alt="Benito Roggio e Hijos S.A." width="178" height="177" loading="lazy" decoding="async" class="client-logo-img">
           </div>
 
           <div class="client-logo-card">
-            <img src="assets/img/logo-mwm.jpeg" alt="MWM International" loading="lazy" decoding="async" class="client-logo-img" title="MWM International">
+            <img src="assets/img/logo-mwm.jpeg" alt="MWM International" width="178" height="178" loading="lazy" decoding="async" class="client-logo-img">
           </div>
 
           <div class="client-logo-card">
-            <img src="assets/img/logo-panpharma.jpeg" alt="Panpharma" loading="lazy" decoding="async" class="client-logo-img" title="Panpharma">
+            <img src="assets/img/logo-panpharma.jpeg" alt="Panpharma" width="178" height="177" loading="lazy" decoding="async" class="client-logo-img">
           </div>
 
           <div class="client-logo-card">
-            <img src="assets/img/logo-pritty.jpeg" alt="Pritty" loading="lazy" decoding="async" class="client-logo-img" title="Pritty">
+            <img src="assets/img/logo-pritty.jpeg" alt="Pritty" width="178" height="178" loading="lazy" decoding="async" class="client-logo-img">
           </div>
 
           <div class="client-logo-card">
-            <img src="assets/img/logo-renault.jpeg" alt="Renault" loading="lazy" decoding="async" class="client-logo-img" title="Renault">
+            <img src="assets/img/logo-renault.jpeg" alt="Renault" width="178" height="178" loading="lazy" decoding="async" class="client-logo-img">
           </div>
 
           <div class="client-logo-card">
-            <img src="assets/img/logo-sachs.jpeg" alt="Sachs" loading="lazy" decoding="async" class="client-logo-img" title="Sachs">
+            <img src="assets/img/logo-sachs.jpeg" alt="Sachs" width="178" height="178" loading="lazy" decoding="async" class="client-logo-img">
           </div>
 
           <div class="client-logo-card">
-            <img src="assets/img/logo-sener.jpeg" alt="Sener" loading="lazy" decoding="async" class="client-logo-img" title="Sener">
+            <img src="assets/img/logo-sener.jpeg" alt="Sener" width="177" height="178" loading="lazy" decoding="async" class="client-logo-img">
           </div>
 
           <div class="client-logo-card">
-            <img src="assets/img/logo-volkswagen.jpeg" alt="Volkswagen" loading="lazy" decoding="async" class="client-logo-img" title="Volkswagen">
+            <img src="assets/img/logo-volkswagen.jpeg" alt="Volkswagen" width="178" height="178" loading="lazy" decoding="async" class="client-logo-img">
           </div>
 
           <div class="client-logo-card">
-            <img src="assets/img/logo-supercemento.jpeg" alt="Supercemento" loading="lazy" decoding="async" class="client-logo-img" title="Supercemento">
+            <img src="assets/img/logo-supercemento.jpeg" alt="Supercemento" width="178" height="178" loading="lazy" decoding="async" class="client-logo-img">
           </div>
 
           <div class="client-logo-card">
-            <img src="assets/img/logo-bbc.jpeg" alt="BBC Boetto y Buttigliengo" loading="lazy" decoding="async" class="client-logo-img" title="BBC Boetto y Buttigliengo">
+            <img src="assets/img/logo-bbc.jpeg" alt="BBC Boetto y Buttigliengo" width="178" height="178" loading="lazy" decoding="async" class="client-logo-img">
           </div>
 
           <div class="client-logo-card">
-            <img src="assets/img/logo-sacde.jpeg" alt="SACDE" loading="lazy" decoding="async" class="client-logo-img" title="SACDE">
+            <img src="assets/img/logo-sacde.jpeg" alt="SACDE" width="178" height="178" loading="lazy" decoding="async" class="client-logo-img">
           </div>
 
           <div class="client-logo-card">
-            <img src="assets/img/logo-odebrecht.jpeg" alt="Odebrecht" loading="lazy" decoding="async" class="client-logo-img" title="Odebrecht">
+            <img src="assets/img/logo-odebrecht.jpeg" alt="Odebrecht" width="178" height="178" loading="lazy" decoding="async" class="client-logo-img">
           </div>
 
           <div class="client-logo-card">
-            <img src="assets/img/logo-chediack.jpeg" alt="Chediack" loading="lazy" decoding="async" class="client-logo-img" title="Chediack">
+            <img src="assets/img/logo-chediack.jpeg" alt="Chediack" width="178" height="178" loading="lazy" decoding="async" class="client-logo-img">
           </div>
 
           <div class="client-logo-card">
-            <img src="assets/img/logo-tgs.jpeg" alt="TGS" loading="lazy" decoding="async" class="client-logo-img" title="TGS">
+            <img src="assets/img/logo-tgs.jpeg" alt="TGS" width="178" height="177" loading="lazy" decoding="async" class="client-logo-img">
           </div>
 
         </div>
@@ -538,7 +841,7 @@
         
         <div class="text-center mb-10">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-400 text-xs font-bold uppercase tracking-wider mb-2">
-            <i data-lucide="send" class="w-4 h-4"></i> Solicitá Información
+            <i data-lucide="send" aria-hidden="true" class="w-4 h-4"></i> Solicitá Información
           </div>
           <h2 class="text-3xl sm:text-4xl font-black font-heading">
             Hacenos tu Consulta
@@ -551,25 +854,25 @@
         <!-- Tarjeta del Formulario Simple -->
         <div class="bg-white text-slate-900 rounded-3xl p-6 sm:p-10 shadow-2xl">
           
-          <form id="contact-inquiry-form" class="space-y-4">
+          <form id="contact-inquiry-form" class="space-y-4" novalidate>
             
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="quote-name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Tu Nombre / Empresa *</label>
-                <input type="text" id="quote-name" required placeholder="Ej. Carlos Pérez (Constructora Vial)" 
+                <input type="text" id="quote-name" name="name" autocomplete="name" required placeholder="Ej. Carlos Pérez (Constructora Vial)" 
                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 bg-slate-50">
               </div>
 
               <div>
                 <label for="quote-phone" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Teléfono o Email de Contacto</label>
-                <input type="text" id="quote-phone" placeholder="Ej. 0351 157 551 905 / correo@empresa.com" 
+                <input type="text" id="quote-phone" name="contact" autocomplete="tel" placeholder="Ej. 0351 157 551 905 / correo@empresa.com" 
                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 bg-slate-50">
               </div>
             </div>
 
             <div>
               <label for="quote-service" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">¿Sobre qué servicio querés consultar? *</label>
-              <select id="quote-service" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 bg-slate-50 text-slate-800">
+              <select id="quote-service" name="service" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 bg-slate-50 text-slate-800">
                 <option value="Cartelería Vial Permanente">Cartelería Vial Permanente (Pare, Ceda el Paso, Rutas)</option>
                 <option value="Señalización Transitoria y Demarcación Vial">Señalización Transitoria y Demarcación Vial</option>
                 <option value="Carteles Nomencladores Urbanos">Carteles Nomencladores Urbanos de Calles o Loteos</option>
@@ -582,23 +885,23 @@
 
             <div>
               <label for="quote-message" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Detalles de tu consulta (Opcional)</label>
-              <textarea id="quote-message" rows="3" placeholder="Ej. Necesito información sobre carteles de obra transitorios y nomencladores dobles..." 
+              <textarea id="quote-message" name="message" rows="3" placeholder="Ej. Necesito información sobre carteles de obra transitorios y nomencladores dobles..." 
                         class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 bg-slate-50"></textarea>
             </div>
 
             <!-- Feedback visual al enviar por mail -->
             <div id="mail-feedback" role="status" aria-live="polite" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center gap-2">
-              <i data-lucide="mail-check" class="w-4 h-4 text-amber-600 shrink-0"></i>
+              <i data-lucide="mail-check" aria-hidden="true" class="w-4 h-4 text-amber-600 shrink-0"></i>
               <span>Se abrió tu cliente de correo con la consulta dirigida a <strong>ventas@rgavialidad.com.ar</strong>.</span>
             </div>
 
-            <!-- Dos Botones Claros: WhatsApp y Mail -->
+            <!-- Dos Botones Claros: WhatsApp (submit principal) y Mail -->
             <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <button type="button" id="btn-send-whatsapp" class="w-full inline-flex items-center justify-center gap-2 py-4 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm uppercase tracking-wider shadow-lg transition transform active:scale-95 font-heading">
-                <i data-lucide="message-circle" class="w-5 h-5"></i> Consultar por WhatsApp
+              <button type="submit" id="btn-send-whatsapp" class="w-full inline-flex items-center justify-center gap-2 py-4 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm uppercase tracking-wider shadow-lg transition transform active:scale-95 font-heading">
+                <i data-lucide="message-circle" aria-hidden="true" class="w-5 h-5"></i> Consultar por WhatsApp
               </button>
               <button type="button" id="btn-send-email" class="w-full inline-flex items-center justify-center gap-2 py-4 px-5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black text-sm uppercase tracking-wider shadow-lg transition transform active:scale-95 font-heading">
-                <i data-lucide="mail" class="w-5 h-5 text-amber-400"></i> Consultar por Mail
+                <i data-lucide="mail" aria-hidden="true" class="w-5 h-5 text-amber-400"></i> Consultar por Mail
               </button>
             </div>
 
@@ -611,11 +914,11 @@
             </div>
             <div class="flex flex-wrap items-center justify-center gap-3 font-bold">
               <a href="https://wa.me/5493517551905?text=Hola!%20Quisiera%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer" class="text-emerald-700 hover:underline flex items-center gap-1 font-mono">
-                <i data-lucide="phone" class="w-3.5 h-3.5"></i> 0351 - 157 551 905
+                <i data-lucide="phone" aria-hidden="true" class="w-3.5 h-3.5"></i> 0351 - 157 551 905
               </a>
-              <span class="text-slate-300">•</span>
+              <span aria-hidden="true" class="contact-divider text-slate-300">•</span>
               <a href="mailto:ventas@rgavialidad.com.ar" class="text-slate-800 hover:text-amber-600 hover:underline flex items-center gap-1">
-                <i data-lucide="mail" class="w-3.5 h-3.5"></i> ventas@rgavialidad.com.ar
+                <i data-lucide="mail" aria-hidden="true" class="w-3.5 h-3.5"></i> ventas@rgavialidad.com.ar
               </a>
             </div>
           </div>
@@ -635,28 +938,61 @@
       <!-- Logo Oficial Respetado -->
       <div class="flex items-center">
         <div class="bg-white px-2.5 py-1.5 rounded-md shadow-sm flex items-center justify-center">
-          <img src="assets/img/logo-rga-vialidad.png" alt="RGA Vialidad" loading="lazy" decoding="async" class="h-9 w-auto object-contain">
+          <img src="assets/img/logo-rga-vialidad.png" alt="RGA Vialidad" width="1022" height="378" loading="lazy" decoding="async" class="h-9 w-auto object-contain">
         </div>
       </div>
 
       <!-- Dirección, Email y WhatsApp -->
       <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 text-slate-300">
         <span class="inline-flex items-center gap-1.5">
-          <i data-lucide="map-pin" class="w-4 h-4 text-amber-400 shrink-0"></i>
+          <i data-lucide="map-pin" aria-hidden="true" class="w-4 h-4 text-amber-400 shrink-0"></i>
           <span>Álvarez Condarco 2196, Córdoba, Argentina</span>
         </span>
         <a href="mailto:ventas@rgavialidad.com.ar" class="inline-flex items-center gap-1.5 hover:text-amber-400 transition">
-          <i data-lucide="mail" class="w-4 h-4 text-amber-400 shrink-0"></i>
+          <i data-lucide="mail" aria-hidden="true" class="w-4 h-4 text-amber-400 shrink-0"></i>
           <span>ventas@rgavialidad.com.ar</span>
         </a>
         <a href="https://wa.me/5493517551905?text=Hola!%20Quisiera%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-emerald-400 transition font-mono font-semibold">
-          <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+          <i data-lucide="message-circle" aria-hidden="true" class="w-4 h-4 text-emerald-400 shrink-0"></i>
           <span>0351 - 157 551 905</span>
         </a>
       </div>
 
     </div>
   </footer>
+
+  <!-- ==========================================================================
+       LIGHTBOX MODAL PARA GALERÍA DE TRABAJOS
+       ========================================================================== -->
+  <div id="gallery-lightbox" class="gallery-lightbox hidden" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="gallery-lightbox-dialog">
+      <div class="gallery-lightbox-media">
+        <button type="button" id="lightbox-close" class="gallery-lightbox-close" aria-label="Cerrar vista ampliada">
+          <i data-lucide="x" aria-hidden="true" class="w-5 h-5"></i>
+        </button>
+        <button type="button" id="lightbox-prev" class="gallery-lightbox-nav gallery-lightbox-prev" aria-label="Ver imagen anterior">
+          <i data-lucide="chevron-left" aria-hidden="true" class="w-6 h-6"></i>
+        </button>
+        <img id="lightbox-img" src="assets/img/galeria/trabajo-01.svg" alt="" width="800" height="600" class="gallery-lightbox-img">
+        <button type="button" id="lightbox-next" class="gallery-lightbox-nav gallery-lightbox-next" aria-label="Ver imagen siguiente">
+          <i data-lucide="chevron-right" aria-hidden="true" class="w-6 h-6"></i>
+        </button>
+      </div>
+      <div class="gallery-lightbox-info">
+        <div>
+          <div class="gallery-lightbox-meta">
+            <span id="lightbox-category" class="gallery-lightbox-category"></span>
+            <span id="lightbox-counter" class="gallery-lightbox-counter"></span>
+          </div>
+          <h3 id="lightbox-title" class="gallery-lightbox-title font-heading"></h3>
+          <p id="lightbox-desc" class="gallery-lightbox-desc"></p>
+        </div>
+        <a href="#contacto" id="lightbox-cta" class="gallery-lightbox-cta" data-select-service="">
+          <i data-lucide="message-circle" aria-hidden="true" class="w-4 h-4"></i> Consultar Similar
+        </a>
+      </div>
+    </div>
+  </div>
 
   <!-- ==========================================================================
        BOTÓN FLOTANTE DE WHATSAPP DIRECTO
@@ -667,7 +1003,7 @@
      title="Hacer una consulta por WhatsApp"
      aria-label="Hacer una consulta por WhatsApp"
      class="fixed bottom-6 right-6 z-50 bg-emerald-500 hover:bg-emerald-600 text-white p-4 rounded-full shadow-2xl flex items-center justify-center whatsapp-pulse group transition-all duration-300 hover:scale-110">
-    <i data-lucide="message-circle" class="w-7 h-7"></i>
+    <i data-lucide="message-circle" aria-hidden="true" class="w-7 h-7"></i>
     <span class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-300 ease-in-out font-bold text-xs pl-0 group-hover:pl-2">
       Hacenos tu consulta
     </span>

@@ -26,11 +26,22 @@ El proyecto es 100% estático y no requiere compilación previa para abrirse:
 
 ## Estructura del proyecto
 
-- `index.html`: Página principal semántica y responsive.
-- `assets/css/tailwind.min.css`: Hoja de estilos Tailwind compilada y minificada para producción.
-- `assets/css/styles.css`: Estilos personalizados (tipografía, animaciones y tarjetas).
-- `assets/js/main.js`: Menú móvil accesible, preselección de servicios y envío de consultas por WhatsApp o correo electrónico.
+- `index.html`: Página principal semántica, accesible y responsive.
+- `assets/css/tailwind.min.css`: Hoja de estilos Tailwind compilada y minificada para producción (contiene solo las utilidades originales; los estilos nuevos deben declararse en `assets/css/styles.css`).
+- `assets/css/styles.css`: Estilos personalizados (tipografía, galería de trabajos, lightbox, accesibilidad, animaciones y tarjetas).
+- `assets/js/main.js`: Menú móvil accesible, filtros y lightbox de la galería de trabajos, preselección de servicios y envío de consultas por WhatsApp o correo electrónico.
 - `assets/img/`: Logotipo oficial de RGA Vialidad, favicon, fotografías reales de carteles en vía pública y logos de las 18 empresas clientes.
+- `assets/img/galeria/`: Carpeta destinada a las fotografías de trabajos realizados (actualmente contiene 6 marcadores de posición `trabajo-01.svg` a `trabajo-06.svg`).
+
+---
+
+## Cómo cargar las fotos definitivas en la Galería de Trabajos
+
+1. Guardá las fotografías enviadas por el cliente dentro de `assets/img/galeria/` (recomendado: formato `.webp` o `.jpg`, relación de aspecto `4:3`, ej. `1200×900 px`).
+2. En `index.html`, dentro de la sección `#galeria`, reemplazá en cada `<figure class="gallery-card">`:
+   - `src` del `<img>` por la nueva imagen (ej. `assets/img/galeria/trabajo-01.jpg`).
+   - `alt`, `data-title`, `data-description`, `data-category`, `data-category-label` y los textos visibles de la tarjeta.
+3. Si necesitás agregar más trabajos, duplicá cualquier bloque `<figure class="gallery-card">`: los filtros y el visor ampliado (lightbox) los detectarán automáticamente.
 
 ---
 
@@ -44,13 +55,16 @@ El proyecto es 100% estático y no requiere compilación previa para abrirse:
 5. **Carteles Ruteros y Gigantografías:** Obra pública y cartelería rutera de gran formato.
 6. **Seguridad Industrial y de Planta:** Señalética bajo Norma IRAM 10005 (Atención, Prohibición, EPP, Evacuación, Incendio y Tránsito en planta).
 
-### 2. Cómo trabajamos
+### 2. Galería de Trabajos Realizados
+Sección filtrable por categoría (`Vial Permanente`, `Obra y Demarcación`, `Nomencladores`, `Gas y Agua`, `Ruteros` y `Seguridad Industrial`) con visor lightbox interactivo (navegación con teclado y botón de consulta directa).
+
+### 3. Cómo trabajamos
 Proceso en 4 etapas: relevamiento y asesoramiento, diseño y personalización, fabricación con láminas 3M y entrega logística a obra en todo el país.
 
-### 3. Empresas clientes
+### 4. Empresas clientes
 Arcor, Bosal, Iveco, Klonal Laboratorios, Benito Roggio e Hijos S.A., MWM International, Panpharma, Pritty, Renault, Sachs, Sener, Volkswagen, Supercemento, BBC (Boetto y Buttigliengo), SACDE, Odebrecht, Chediack y TGS.
 
-### 4. Contacto
+### 5. Contacto
 - **Atención personalizada:** Gustavo Ramé
 - **WhatsApp / Teléfono:** `0351 - 157 551 905`
 - **Email:** `ventas@rgavialidad.com.ar`

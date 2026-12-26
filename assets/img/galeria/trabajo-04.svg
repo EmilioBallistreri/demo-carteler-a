@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Espacio reservado para foto de Cartelería de Instalaciones de Gas y Agua">
+  <defs>
+    <pattern id="grid4" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg4)"/>
+  <rect width="800" height="600" fill="url(#grid4)"/>
+  <rect x="28" y="28" width="744" height="544" rx="18" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="10 8"/>
+  <path d="M 28 72 L 28 46 Q 28 28 46 28 L 72 28" fill="none" stroke="#fbbf24" stroke-width="3"/>
+  <path d="M 728 28 L 754 28 Q 772 28 772 46 L 772 72" fill="none" stroke="#fbbf24" stroke-width="3"/>
+  <path d="M 28 528 L 28 554 Q 28 572 46 572 L 72 572" fill="none" stroke="#fbbf24" stroke-width="3"/>
+  <path d="M 728 572 L 754 572 Q 772 572 772 554 L 772 528" fill="none" stroke="#fbbf24" stroke-width="3"/>
+  <!-- Center icon: Utility marker / flame & drop -->
+  <g transform="translate(400,230)">
+    <circle r="68" fill="#1e293b" stroke="#fbbf24" stroke-width="2.5" stroke-opacity="0.6"/>
+    <path d="M 0 -36 C 18 -14 28 2 28 16 A 28 28 0 0 1 -28 16 C -28 2 -18 -14 0 -36 Z" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 0 -8 C 8 4 12 10 12 17 A 12 12 0 0 1 -12 17 C -12 10 -8 4 0 -8 Z" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+  </g>
+  <text x="400" y="346" text-anchor="middle" fill="#fbbf24" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="3">TRABAJO REALIZADO #04</text>
+  <text x="400" y="384" text-anchor="middle" fill="#f8fafc" font-family="Montserrat, Arial, sans-serif" font-size="24" font-weight="800">Instalaciones de Gas y Agua</text>
+  <text x="400" y="420" text-anchor="middle" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="15">Espacio listo para fotografía real de obra</text>
+  <rect x="275" y="452" width="250" height="32" rx="16" fill="#0b1120" stroke="#334155"/>
+  <text x="400" y="473" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="12">assets/img/galeria/trabajo-04</text>
+</svg>
